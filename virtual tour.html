@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IIUC Virtual Tour</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: #f4f4f4;
+    }
+    header {
+      background: #00802b;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+    }
+    .container {
+      display: flex;
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 20px;
+      gap: 20px;
+    }
+    .sidebar {
+      flex: 1;
+      max-width: 250px;
+      background: #fff;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .sidebar h2 {
+      margin-top: 0;
+      color: #00803a;
+    }
+    .location {
+      background: #f1f5f9;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .location:hover {
+      background: #e0ebff;
+    }
+    .map-view {
+      flex: 3;
+      position: relative; /* overlay label জন্য relative */
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    iframe {
+      width: 100%;
+      height: 70vh;
+      border: none;
+      display: block;
+    }
+    /* Overlay label map box-এর উপরে, top-left corner */
+    .overlay-label {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-weight: 600;
+      z-index: 10;
+      display: none; /* JS এ show হবে */
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>IIUC Virtual Tour</h1>
+</header>
+
+<div class="container">
+  <div class="sidebar">
+    <h2>Locations</h2>
+    <div class="location" onclick="changeLocation('Zero Point')">
+      Zero Point
+      <p>The main zero point of IIUC campus.</p>
+    </div>
+    <div class="location" onclick="changeLocation('Entrance Gate')">
+      Entrance Gate
+      <p>The entrance gate of IIUC campus.</p>
+    </div>
+    <div class="location" onclick="changeLocation('Main Gate')">
+      Main Gate
+      <p>The main gate of IIUC campus.</p>
+    </div>
+    <div class="location" onclick="changeLocation('Central Mosque & Library')">
+      Central Mosque & Library
+      <p>The main prayer hall & central library.</p>
+    </div>
+  </div>
+
+  <div class="map-view">
+    <iframe id="tourFrame"
+      src="https://www.google.com/maps/embed?pb=!4v1699000000000!6m8!1m7!1sCIHM0ogKEICAgICBzcqCqAE!2m2!1d22.4966739!2d91.7215484!3f83.31!4f0!5f0.7820865974627469"
+      allowfullscreen>
+    </iframe>
+    <div class="overlay-label" id="overlayLabel">Sanzida Nishat</div>
+  </div>
+</div>
+
+<script>
+  const locations = {
+    "Zero Point": "https://www.google.com/maps/embed?pb=!4v1699000000000!6m8!1m7!1sCIHM0ogKEICAgICBzcqCqAE!2m2!1d22.4966739!2d91.7215484!3f83.31!4f0!5f0.7820865974627469",
+    "Entrance Gate": "https://www.google.com/maps/embed?pb=!4v1699000000001!6m8!1m7!1s2‑CS5O_nvNHo9cKc7EqnQA!2m2!1d22.4956089!2d91.7214972!3f7.12!4f94.96!5f0.7820865974627469",
+    "Main Gate": "https://www.google.com/maps/embed?pb=!4v1699000000002!6m8!1m7!1sewATGtzjzw87HmSp5jqTKA!2m2!1d22.4925141!2d91.7181209!3f57.39!4f101.13!5f0.7820865974627469",
+    "Central Mosque & Library": "https://www.google.com/maps/embed?pb=!4v1699000000003!6m8!1m7!1sCIHM0ogKEICAgICWgYC‑vwE!2m2!1d22.4958297!2d91.7212997!3f0.79!4f98.28!5f0.7820865974627469"
+  };
+
+  function changeLocation(name) {
+    document.getElementById('tourFrame').src = locations[name];
+    const overlay = document.getElementById('overlayLabel');
+    overlay.style.display = 'block'; // সব location overlay দেখাবে
+  }
+</script>
+
+</body>
+</html>

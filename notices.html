@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IIUC Notices</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: #f6f7fb;
+  }
+
+  /* SECTION WRAPPER */
+  #notice {
+    padding: 40px 0;
+  }
+
+  .notice-container {
+    width: 90%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 55% 40%;
+    gap: 5%;
+  }
+
+  /* LEFT SIDE */
+  .notice-left {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  .notice-header button {
+    background: #0b681b;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  #notice-list li,
+  #extra-notices ul li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    cursor: pointer;
+  }
+
+  .date-box {
+    width: 55px;
+    height: 55px;
+    background: #0e7528;
+    color: white;
+    border-radius: 6px;
+    text-align: center;
+    margin-right: 15px;
+    padding-top: 5px;
+  }
+
+  .date-box span {
+    font-size: 20px;
+    font-weight: bold;
+    display: block;
+  }
+
+  .date-box small {
+    font-size: 12px;
+    opacity: 0.9;
+  }
+
+  #notice-list p, #extra-notices p {
+    margin: 0;
+    font-size: 15px;
+    color: #333;
+  }
+
+  #view-more {
+    display: inline-block;
+    margin-top: 15px;
+    color: #0d6623;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  /* RIGHT SIDE IMAGE SLIDER */
+  .notice-right {
+    position: relative;
+  }
+
+  .slider img {
+    width: 100%;
+    border-radius: 10px;
+    display: none;
+  }
+
+  .slider img.active {
+    display: block;
+  }
+
+  .event-info {
+    margin-top: 12px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+  }
+
+  .event-info h4 {
+    margin: 5px 0;
+  }
+
+  .view-event {
+    text-decoration: none;
+    color: #0050b3;
+    font-weight: bold;
+  }
+
+  /* RESPONSIVE */
+  @media(max-width: 768px) {
+    .notice-container {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+</head>
+<body>
+
+<section id="notice">
+  <div class="notice-container">
+
+    <!-- LEFT SIDE -->
+    <div class="notice-left">
+      <div class="notice-header">
+        <button class="active">General Notice</button>
+      </div>
+
+      <ul id="notice-list">
+        <li>
+          <div class="date-box"><span>03</span><small>NOV</small></div>
+          <p>MBA and MBM: Obtainment of Admit Card for Trimester End Exams, Spring/Summer 2025</p>
+        </li>
+        <li><div class="date-box"><span>01</span><small>NOV</small></div><p>Course Withdrawal For Autumn-2025</p></li>
+        <li><div class="date-box"><span>01</span><small>NOV</small></div><p>Course Withdrawal – Bachelor Programs (2nd Sem onwards)</p></li>
+        <li><div class="date-box"><span>29</span><small>OCT</small></div><p>আন্তঃ বিভাগ ফুটবল টুর্নামেন্ট ২০২৫ – স্টুডেন্ট অ্যাফেয়ার্স ডিভিশন</p></li>
+        <li><div class="date-box"><span>28</span><small>OCT</small></div><p>Final Payment Notice for MBA and MBM Programs</p></li>
+        <li><div class="date-box"><span>14</span><small>OCT</small></div><p>Datacenter Upgradation: Revised Date for Tender Submission</p></li>
+      </ul>
+
+      <div id="extra-notices" style="display:none;">
+        <ul>
+          <li><div class="date-box"><span>12</span><small>OCT</small></div><p>Recognition of Research Excellence</p></li>
+          <li><div class="date-box"><span>11</span><small>OCT</small></div><p>Special Notice</p></li>
+          <li><div class="date-box"><span>29</span><small>SEP</small></div><p>Application Deadline for Financial Assistance Extended</p></li>
+          <li><div class="date-box"><span>29</span><small>SEP</small></div><p>Obtainment of Mid-Term Exam Admit Card (Autumn 2025)</p></li>
+          <li><div class="date-box"><span>27</span><small>SEP</small></div><p>Vacation Notice</p></li>
+          <li><div class="date-box"><span>23</span><small>SEP</small></div><p>বিশেষ বিজ্ঞপ্তি</p></li>
+        </ul>
+      </div>
+
+      <a href="#" id="view-more">View all notices →</a>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="notice-right">
+      <div class="slider">
+        <img src="notice1.jpg" class="active" alt="Event Image 1">
+        <img src="notice2.jpg" alt="Event Image 2">
+        <img src="notice3.jpg" alt="Event Image 3">
+      </div>
+
+      <div class="event-info">
+        <p class="event-date">📅 5 – 7 March 2025</p>
+        <h4>Economics and Banking Conference 2025</h4>
+        <a href="#" class="view-event">View Event →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  // VIEW MORE BUTTON
+  document.getElementById("view-more").addEventListener("click", function(e) {
+    e.preventDefault();
+    const extra = document.getElementById("extra-notices");
+
+    if (extra.style.display === "none") {
+      extra.style.display = "block";
+      this.textContent = "View less ←";
+    } else {
+      extra.style.display = "none";
+      this.textContent = "View all notices →";
+    }
+  });
+
+  // SLIDER
+  let index = 0;
+  const slides = document.querySelectorAll(".slider img");
+
+  setInterval(() => {
+    slides[index].classList.remove("active");
+    index = (index + 1) % slides.length;
+    slides[index].classList.add("active");
+  }, 3000);
+</script>
+
+</body>
+</html>

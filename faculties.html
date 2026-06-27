@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IIUC — Faculties & Departments</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f6f8fa;
+      color: #222;
+    }
+    .topbar, .navbar {
+      background-color: #0c3d20;
+      color: #fff;
+    }
+    .navbar { padding: 12px 40px; display:flex; align-items:center; justify-content:space-between;}
+    .navbar a { color: #fff; text-decoration:none; margin-right: 14px; padding:6px 14px; border-radius:20px; }
+    .container { max-width:1100px; margin:28px auto; padding: 0 20px; }
+    h1 { color: #0c3d20; margin-bottom: 8px; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
+    .faculty {
+      background:#fff; padding:18px 18px; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,.08);
+    }
+    .faculty h2 { margin:0 0 8px; color:#0c3d20; font-size:1.05rem; display:flex; justify-content:space-between; align-items:center;}
+    .code { font-size:0.85rem; color:#666; background:#f3f7f3; padding:4px 8px; border-radius:8px; }
+    ul { margin:8px 0 0 18px; padding:0; line-height:1.6; }
+    li { margin-bottom:6px; }
+    .dept-code { font-weight:600; color:#0c3d20; margin-right:8px; }
+    .back { display:inline-block; margin:20px 0; text-decoration:none; background:#0c3d20; color:#fff; padding:8px 16px; border-radius:20px; }
+    @media (max-width:700px){
+      .navbar { padding:10px 16px; flex-direction:column; align-items:flex-start; gap:8px;}
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <img src="logo.jpeg" alt="IIUC" style="height:42px;">
+      <a href="index.html" style="font-weight:700; color:#fff;">IIUC</a>
+    </div>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="faculties.html" style="background:#f5d35c; color:#0c3d20;">Faculties</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Faculties & Departments</h1>
+    <p style="color:#555;">Faculty and department codes are shown inside brackets. Use these codes if you need short identifiers for forms, DBs or menus.</p>
+
+    <div class="grid">
+      <div class="faculty">
+        <h2>Faculty of Shariah and Islamic Studies <span class="code">F01</span></h2>
+        <ul>
+          <li><span class="dept-code">F01-D01</span>Qur'anic Sciences and Islamic Studies</li>
+          <li><span class="dept-code">F01-D02</span>Da'wah and Islamic Studies</li>
+          <li><span class="dept-code">F01-D03</span>Science of Hadith and Islamic Studies</li>
+        </ul>
+      </div>
+
+      <div class="faculty">
+        <h2>Faculty of Science and Engineering <span class="code">F02</span></h2>
+        <ul>
+          <li><span class="dept-code">F02-D01</span>Computer Science and Engineering</li>
+          <li><span class="dept-code">F02-D02</span>Computer and Communication Engineering</li>
+          <li><span class="dept-code">F02-D03</span>Electrical and Electronic Engineering</li>
+          <li><span class="dept-code">F02-D04</span>Electronic and Telecommunication Engineering</li>
+          <li><span class="dept-code">F02-D05</span>Civil Engineering</li>
+          <li><span class="dept-code">F02-D06</span>Pharmacy</li>
+        </ul>
+      </div>
+
+      <div class="faculty">
+        <h2>Faculty of Business Studies <span class="code">F03</span></h2>
+        <ul>
+          <li><span class="dept-code">F03-D01</span>Business Administration</li>
+          <li><span class="dept-code">F03-D02</span>Department of Finance</li>
+        </ul>
+      </div>
+
+      <div class="faculty">
+        <h2>Faculty of Arts and Humanities <span class="code">F04</span></h2>
+        <ul>
+          <li><span class="dept-code">F04-D01</span>English Language and Literature</li>
+          <li><span class="dept-code">F04-D02</span>Arabic Language and Literature</li>
+          <li><span class="dept-code">F04-D03</span>Library and Information Science</li>
+        </ul>
+      </div>
+
+      <div class="faculty">
+        <h2>Faculty of Law <span class="code">F05</span></h2>
+        <ul>
+          <li><span class="dept-code">F05-D01</span>Department of Law</li>
+        </ul>
+      </div>
+
+      <div class="faculty">
+        <h2>Faculty of Social Science <span class="code">F06</span></h2>
+        <ul>
+          <li><span class="dept-code">F06-D01</span>Economics &amp; Banking</li>
+        </ul>
+      </div>
+
+      <div class="faculty">
+        <h2>Center and Institute <span class="code">C01</span></h2>
+        <ul>
+          <li><span class="dept-code">C01-D01</span>Center for General Education</li>
+        </ul>
+      </div>
+    </div>
+
+    <a class="back" href="index.html">← Back to Home</a>
+  </div>
+
+</body>
+</html>

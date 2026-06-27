@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IIUC Admissions</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+    background-color: #f4f4f4;
+}
+
+/* ---------- TOPBAR ---------- */
+.topbar {
+    background-color: #0c3d20;
+    padding: 5px 50px;
+    display: flex;
+    justify-content: flex-end;
+}
+.topbar a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: 500;
+}
+.topbar a:hover { color: #f5d35c; }
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #0c3d20;
+    padding: 10px 60px;
+}
+
+/* Left (Logo) */
+.navbar-left img {
+    height: 55px;
+    width: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+}
+
+/* Center (Menu) */
+.navbar-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+}
+.navbar-center a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 8px 18px;
+    border-radius: 25px;
+    transition: 0.3s ease;
+}
+.navbar-center a:hover {
+    background-color: #f5d35c;
+    color: #0c3d20;
+}
+
+/* Right (Buttons) */
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.navbar-right button {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+.login-btn {
+    background-color: white;
+    color: #0c3d20;
+}
+.login-btn:hover {
+    background-color: #f5d35c;
+}
+.signup-btn {
+    background-color: #f5d35c;
+    color: white;
+}
+.signup-btn:hover {
+    background-color: white;
+    color: #0c3d20;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+    position: relative;
+    height: 100vh;
+    background: url('background.jpg') no-repeat center center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* BLUR LAYER */
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: inherit;
+    filter: blur(5px);
+    transform: scale(1.03);
+    z-index: 0;
+}
+
+/* TEXT ABOVE BLUR */
+.hero h1, .hero p, .stats {
+    position: relative;
+    z-index: 1;
+}
+
+/* --- TEXT STYLE (MATCHING IIUC STYLE) --- */
+.hero h1 {
+    font-family: 'Times New Roman', serif;
+    font-weight: 700;
+    font-size: 3.5rem;
+    color:#fff;
+    margin: 0;
+    letter-spacing: 1px;
+    text-shadow: 0 3px 8px rgba(0,0,0,0.5);
+}
+.hero p {
+    font-family: 'Georgia', serif;
+    font-size: 1.3rem;
+    color: #f8f8f8;
+    max-width: 900px;
+    line-height: 1.7;
+    margin: 20px auto 0;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+/* ---------- STATISTICS BOXES ---------- */
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 50px;
+    flex-wrap: wrap;
+}
+.stat-box {
+    background: rgba(0, 0, 0, 0.2);
+    color: white;
+    padding: 40px 50px;
+    border-radius: 15px;
+    text-align: center;
+    min-width: 200px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+}
+.stat-box:hover {
+    transform: translateY(-6px);
+}
+.stat-box h2 {
+    font-family: 'Times New Roman', serif;
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 0;
+    color: #ffffff;
+}
+.stat-box p {
+    margin-top: 8px;
+    font-size: 1rem;
+    color: #e0e0e0;
+    font-family: 'Georgia', serif;
+}
+
+/* ---------- PROGRAM GRID SECTION ---------- */
+.program-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.program-box {
+  background-color: #eef6ff;
+  border-radius: 12px;
+  padding: 25px 20px;
+  text-align: left;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  transition: 0.3s ease;
+}
+
+.program-box:hover {
+  background-color: #dceeff;
+  transform: translateY(-5px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+.program-box h3 {
+  color: #0c3d20;
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.program-box p {
+  color: #333;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* ---------- APPLY BUTTON ---------- */
+.apply-btn {
+  margin-top: 40px;
+  background-color: #0c3d20;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 35px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.apply-btn:hover {
+  background-color: #f5d35c;
+  color: #0c3d20;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ---------- SECTION ---------- */
+section {
+    padding: 80px 12%;
+    text-align: center;
+    background-color: white;
+}
+section:nth-child(even) {
+    background-color: #f7f7f7;
+}
+section h2 {
+    color: #0c3d20;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    font-family: 'Times New Roman', serif;
+}
+section p {
+    color: #333;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    font-family: 'Georgia', serif;
+}
+
+/* ---------- NOTICE SECTION ---------- */
+#notice {
+  background-color: #f9fdf9;
+  padding: 70px 12%;
+}
+
+.notice-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* LEFT PANEL */
+.notice-left {
+  flex: 1;
+  min-width: 320px;
+}
+
+.notice-header {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.notice-header button {
+  background-color: #e0f1e5;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #0c3d20;
+}
+.notice-header .active {
+  background-color: #0c3d20;
+  color: white;
+}
+
+.notice-left ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.notice-left li {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #dcdcdc;
+}
+.date-box {
+  background-color: #0c3d20;
+  color: white;
+  border-radius: 8px;
+  padding: 4px 8px;
+  text-align: center;
+  min-width: 50px;
+}
+.date-box span {
+  display: block;
+  font-size: 1rem;
+  font-weight: bold;
+}
+.date-box small {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+.notice-left p {
+  color: #0c3d20;
+  font-size: 1rem;
+  font-family: 'Georgia', serif;
+  line-height: 1.4;
+}
+#view-more {
+  display: inline-block;
+  margin-top: 15px;
+  font-weight: 600;
+  color: #0c3d20;
+  text-decoration: none;
+}
+#view-more:hover {
+  text-decoration: underline;
+}
+
+/* RIGHT PANEL (SLIDER) */
+.notice-right {
+  flex: 1;
+  min-width: 350px;
+  max-width: 450px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  overflow: hidden;
+}
+.slider {
+  position: relative;
+  height: 280px;
+}
+.slider img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+  border-radius: 10px 10px 0 0;
+}
+.slider img.active {
+  display: block;
+  animation: fade 1s ease-in-out;
+}
+@keyframes fade {
+  from {opacity: 0.3;}
+  to {opacity: 1;}
+}
+.event-info {
+  padding: 15px 20px;
+  color: #0c3d20;
+}
+.event-date {
+  color: #028a4a;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+.view-event {
+  display: inline-block;
+  margin-top: 8px;
+  color: #0c3d20;
+  font-weight: bold;
+  text-decoration: none;
+}
+.view-event:hover {
+  text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+  .notice-container { flex-direction: column; }
+  .notice-right { max-width: 100%; }
+}
+/* ---------- FOOTER ---------- */
+#footer {
+  background-color: #0c3d20;
+  color: white;
+  font-family: 'Georgia', serif;
+  padding: 60px 12% 20px;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin-bottom: 30px;
+}
+
+/* Logo */
+.footer-logo img {
+  width: 80px;
+  border-radius: 50%;
+  background-color: white;
+}
+
+/* Contact info */
+.footer-info {
+  flex: 1;
+  min-width: 250px;
+}
+.footer-info h4 {
+  font-family: 'Times New Roman', serif;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+.footer-info p {
+  line-height: 1.6;
+}
+.footer-info a {
+  color: #f5d35c;
+  text-decoration: none;
+}
+.footer-info a:hover {
+  text-decoration: underline;
+}
+
+/* Social Media */
+.footer-social {
+  text-align: right;
+  min-width: 250px;
+}
+.footer-social h4 {
+  font-family: 'Times New Roman', serif;
+  margin-bottom: 10px;
+}
+.social-icons a {
+  color: white;
+  margin-right: 12px;
+  font-size: 1.2rem;
+  transition: 0.3s;
+}
+.social-icons a:hover {
+  color: #f5d35c;
+}
+.apply-btn {
+  margin-top: 15px;
+  background: white;
+  color: #0c3d20;
+  font-weight: bold;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.apply-btn:hover {
+  background-color: #f5d35c;
+  color: #0c3d20;
+}
+
+/* Divider */
+.footer-line {
+  border: 0;
+  height: 1px;
+  background-color: #1c5a3a;
+  margin: 30px 0;
+}
+
+/* Footer links section */
+.footer-links {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+.footer-column {
+  flex: 1;
+  min-width: 220px;
+}
+.footer-column h5 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  font-family: 'Times New Roman', serif;
+}
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+.footer-column li {
+  margin: 6px 0;
+}
+.footer-column a {
+  color: #e6e6e6;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: 0.3s;
+}
+.footer-column a:hover {
+  color: #f5d35c;
+}
+
+/* Footer bottom text */
+.footer-bottom {
+  border-top: 1px solid #1c5a3a;
+  padding-top: 15px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #cfcfcf;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .footer-top {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-social {
+    text-align: center;
+    margin-top: 20px;
+  }
+  .footer-links {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:768px) {
+    .stats { flex-direction: column; align-items: center; }
+    .hero h1 { font-size: 2.4rem; }
+    .hero p { font-size: 1rem; width: 90%; }
+}
+
+/* ---------- MORE ABOUT IIUC SECTION ---------- */
+#more-about {
+  background-color: #f9fdf9;
+  padding: 80px 12%;
+}
+
+/* Flexbox layout for side-by-side alignment */
+.about-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+/* LEFT SIDE (video + images) */
+.about-media {
+  flex: 1;
+  min-width: 400px;
+}
+
+.video-box {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.image-thumbs {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.image-thumbs img {
+  width: 48%;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+/* RIGHT SIDE (text + links) */
+.about-info {
+  flex: 1;
+  min-width: 400px;
+}
+
+.about-info .estd {
+  color: #028a4a;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.about-info h2 {
+  color: #0c3d20;
+  font-size: 2rem;
+  margin-bottom: 15px;
+  font-family: 'Times New Roman', serif;
+}
+
+.about-info .about-text {
+  color: #333;
+  font-family: 'Georgia', serif;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.about-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.about-links li {
+  border-bottom: 1px solid #dcdcdc;
+  padding: 10px 0;
+}
+
+.about-links li a {
+  color: #0c3d20;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.about-links li a:hover {
+  color: #028a4a;
+}
+
+/* RESPONSIVE (for small screens) */
+@media (max-width: 900px) {
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .about-info {
+    margin-top: 20px;
+  }
+}
+/* ---------- VIRTUAL VISIT SECTION ---------- */
+#virtual-visit {
+  position: relative;
+  background: url('virtual-visit-bg.jpg') no-repeat center center/cover;
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #0c3d20;
+  overflow: hidden;
+}
+
+/* Soft overlay for better text readability */
+#virtual-visit::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(3px);
+}
+
+/* Content */
+.virtual-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  padding: 20px;
+}
+
+.virtual-content h2 {
+  font-family: 'Times New Roman', serif;
+  font-size: 2.5rem;
+  color: #0c3d20;
+  margin-bottom: 15px;
+}
+
+.virtual-content p {
+  font-family: 'Georgia', serif;
+  font-size: 1.2rem;
+  color: #0c3d20;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+/* Button style */
+.virtual-content button {
+  background-color: #0c3d20;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 28px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.virtual-content button:hover {
+  background-color: #f5d35c;
+  color: #0c3d20;
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  #virtual-visit {
+    height: 60vh;
+  }
+  .virtual-content h2 {
+    font-size: 2rem;
+  }
+  .virtual-content p {
+    font-size: 1rem;
+  }
+}
+
+
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+    <a href="contact.html">Contact</a>
+      <a href="transport.html">Transport</a>
+      <a href="vacancy.html">Vacancy</a>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="navbar-left">
+        <img src="logo.jpeg" alt="IIUC Logo">
+    </div>
+
+    <div class="navbar-center">
+        <a href="about.html">About</a>
+        <a href="Administration.html">Administration</a>
+        <a href="faculties.html">Faculties</a>
+        <a href="iiuc trustees.html">IIUC Trustees</a>
+        <a href="admission.html">Admission</a>
+        <a href="Research.html">Research</a>
+        <a href="Library.html">Library</a>
+    </div>
+
+    <div class="navbar-right">
+        <button class="login-btn" onclick="window.location.href='login.html'">Log in</button>
+        <button class="signup-btn" onclick="window.location.href='signup.html'">Sign Up</button>
+    </div>
+</div>
+
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Welcome to IIUC</h1>
+    <p>Begin your academic journey at International Islamic University Chittagong. Discover our diverse programs and start your application today.</p>
+    <div class="stats">
+        <div class="stat-box">
+            <h2>10k+</h2>
+            <p>Regular Student</p>
+        </div>
+        <div class="stat-box">
+            <h2>25+</h2>
+            <p>Programs</p>
+        </div>
+        <div class="stat-box">
+            <h2>47k+</h2>
+            <p>Graduate Students</p>
+        </div>
+        <div class="stat-box">
+            <h2>317</h2>
+            <p>Regular Faculty</p>
+        </div>
+    </div>
+</section>
+
+<!-- NOTICE SECTION -->
+<section id="notice">
+  <div class="notice-container">
+    <!-- LEFT SIDE: NOTICE LIST -->
+    <div class="notice-left">
+      <div class="notice-header">
+        <button class="active">General Notice</button>
+      </div>
+
+      <ul id="notice-list">
+        <li>
+          <div class="date-box"><span>03</span><small>NOV</small></div>
+          <p>MBA and MBM: Obtainment of Admit Card for Trimester End Exams, Spring/Summer 2025</p>
+        </li>
+        <li>
+          <div class="date-box"><span>01</span><small>NOV</small></div>
+          <p>Course Withdrawal For Autumn-2025</p>
+        </li>
+        <li>
+          <div class="date-box"><span>01</span><small>NOV</small></div>
+          <p>Course Withdrawal For Autumn-2025 – All Students of Bachelor Programs (2nd Sem.-onward)</p>
+        </li>
+        <li>
+          <div class="date-box"><span>29</span><small>OCT</small></div>
+          <p>আন্তঃ বিভাগ ফুটবল টুর্নামেন্ট ২০২৫ স্টুডেন্ট অ্যাফেয়ার্স ডিভিশন আন্তর্জাতিক ইসলামী বিশ্ববিদ্যালয় চট্টগ্রাম</p>
+        </li>
+        <li>
+          <div class="date-box"><span>28</span><small>OCT</small></div>
+          <p>Final Payment Notice for MBA and MBM Programs</p>
+        </li>
+        <li>
+          <div class="date-box"><span>14</span><small>OCT</small></div>
+          <p>Datacenter Upgradation : Revised Date for submission of Tender Schedule</p>
+        </li>
+      </ul>
+
+      <div id="extra-notices" style="display:none;">
+        <ul>
+          <li><div class="date-box"><span>12</span><small>OCT</small></div><p>Recognition of Research Excellence</p></li>
+          <li><div class="date-box"><span>11</span><small>OCT</small></div><p>Special Notice</p></li>
+          <li><div class="date-box"><span>29</span><small>SEP</small></div><p>Extension of the Date of Application for Financial Assistance</p></li>
+          <li><div class="date-box"><span>29</span><small>SEP</small></div><p>Obtainment of Admit Card for Mid-Term Exams (Autumn 2025)</p></li>
+          <li><div class="date-box"><span>27</span><small>SEP</small></div><p>Vacation Notice</p></li>
+          <li><div class="date-box"><span>23</span><small>SEP</small></div><p>বিশেষ বিজ্ঞপ্তি</p></li>
+        </ul>
+      </div>
+
+      <a href="#" id="view-more">View all notices →</a>
+    </div>
+
+    <!-- RIGHT SIDE: IMAGE SLIDER -->
+    <div class="notice-right">
+      <div class="slider">
+        <img src="notice1.jpg" class="active" alt="Event 1">
+        <img src="notice2.jpg" alt="Event 2">
+        <img src="notice3.jpg" alt="Event 3">
+      </div>
+      <div class="event-info">
+        <p class="event-date">📅 5 – 7 March 2025</p>
+        <h4>Economics and Banking Conference 2025</h4>
+        <a href="#" class="view-event">View Event →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- PROGRAMS SECTION -->
+<section id="programs">
+  <h2>Our Academic Programs</h2>
+  <div class="program-grid">
+    <div class="program-box">
+      <h3>🎓 Bachelor</h3>
+      <p>Undergraduate programs across various disciplines with comprehensive curriculum and modern facilities.</p>
+    </div>
+    <div class="program-box">
+      <h3>📘 Masters</h3>
+      <p>Advanced postgraduate programs designed to deepen knowledge and enhance career prospects.</p>
+    </div>
+    <div class="program-box">
+      <h3>💼 MBA and MBM</h3>
+      <p>Professional business administration and management programs for aspiring business leaders.</p>
+    </div>
+    <div class="program-box">
+      <h3>📄 PGDLIS</h3>
+      <p>Post Graduate Diploma in Library and Information Science for information professionals.</p>
+    </div>
+    <div class="program-box">
+      <h3>🌐 Language Course</h3>
+      <p>Specialized language programs to enhance communication skills and cultural understanding.</p>
+    </div>
+  </div>
+  <button class="apply-btn"><a href="apply-online.html">Apply Now</a></button>
+</section>
+
+<!-- ABOUT IIUC SECTION -->
+<section id="more-about">
+  <div class="about-container">
+    <!-- LEFT SIDE: VIDEO + IMAGES -->
+    <div class="about-media">
+      <div class="video-box">
+        <button onclick="window.open('https://www.youtube.com/watch?v=qVR1p4y7abw', '_blank')">
+   <img src="iiuc-campus.jfif">
+        
+      </div>
+
+      <div class="image-thumbs">
+        <img src="campus1.jpg" alt="IIUC Campus 1">
+        <img src="campus2.jpg" alt="IIUC Campus 2">
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE: INFO -->
+    <div class="about-info">
+      <p class="estd">ESTD. 1995</p>
+      <h2>More about IIUC</h2>
+      <p class="about-text">
+        IIUC is a leading private university in Bangladesh, blending academic excellence with Islamic values
+        to develop skilled, ethical graduates through quality programs and expert faculty.
+      </p>
+      <ul class="about-links">
+        <li><a href="iiuc history.html">IIUC History</a></li>
+        <li><a href="#">Mission & Vision</a></li>
+        <li><a href="#">Former IIUC VC & Pro-VC</a></li>
+        <li><a href="iiuc trustees.html">IIUC Trustees</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<!-- VIRTUAL VISIT SECTION -->
+<section id="virtual-visit">
+  <div class="virtual-content" style="text-align:center; padding:50px 20px; background:#f4f4f4; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+    <h2 style="color:#00804b; font-size:28px; margin-bottom:15px;">Virtual Visit</h2>
+    <p style="font-size:16px; max-width:600px; margin:0 auto 25px;">
+      Take our virtual tour and explore what it's like to study and live in IIUC —
+      classrooms, facilities, culture, and campus life.
+    </p>
+    <button 
+      style="padding:12px 25px; font-size:16px; background:#008026; color:white; border:none; border-radius:5px; cursor:pointer; transition:0.3s;"
+      onmouseover="this.style.background='#003060'" 
+      onmouseout="this.style.background='#004080'" 
+      onclick="window.open('virtual tour.html', '_blank')">
+      Take a Virtual Tour →
+    </button>
+  </div>
+</section>
+
+
+
+<!-- CONTACT SECTION -->
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: info@iiuc.ac.bd | Phone: +880-XXX-XXXXXXX</p>
+    <p>Address: Kumira, Chittagong, Bangladesh</p>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-top">
+    <div class="footer-logo">
+      <img src="logo.jpeg" alt="IIUC Logo">
+    </div>
+
+    <div class="footer-info">
+      <h4>Contact info</h4>
+      <p>
+        <i class="fa fa-map-marker"></i> Kumira, Chattogram-4318, Bangladesh<br>
+        <i class="fa fa-envelope"></i> <a href="mailto:info@iiuc.ac.bd">info@iiuc.ac.bd</a>
+      </p>
+    </div>
+
+    <div class="footer-social">
+      <h4>Social Media</h4>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/iiuc.ac.bd"><i class="fa fa-facebook"></i></a>
+        <a href="index.html"><i class="fa fa-google"></i></a>
+        <a href="https://www.linkedin.com/company/international-islamic-university-chittagong-iiuc"><i class="fa fa-linkedin"></i></a>
+        <a href="#"><i class="fa fa-instagram"></i></a>
+      </div>
+      <button class="apply-btn"><a href="apply-online.html">Apply online →</a></button>
+    </div>
+  </div>
+
+  <hr class="footer-line">
+
+  <div class="footer-links">
+    <div class="footer-column">
+      <h5>Admission</h5>
+      <ul>
+        <li><a href="apply-online.html">Apply Online</a></li>
+        <li><a href="how-to-apply.html">How to Apply (Video Guide)</a></li>
+        <li><a href="admission.html">Admission Advertisement</a></li>
+        <li><a href="#">Tuition Fees, Waiver and Scholarship</a></li>
+        <li><a href="#">Payment Instruction</a></li>
+        <li><a href="#">Credit Transfer Information</a></li>
+        <li><a href="#">Video Directory</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#">Web Portal Login</a></li>
+        <li><a href="#">Quick Contacts</a></li>
+        <li><a href="#">Certificate Verification</a></li>
+        <li><a href="#">Admit Card Verification</a></li>
+        <li><a href="#">Bus Schedule</a></li>
+        <li><a href="#">IIUC PABX Extension</a></li>
+        <li><a href="#">IIUC eSupport</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h5>Resources</h5>
+      <ul>
+        <li><a href="#">Center Research and Publication</a></li>
+        <li><a href="#">Journals published by IIUC</a></li>
+        <li><a href="#">Research Publications</a></li>
+        <li><a href="#">Google Scholar Profile</a></li>
+        <li><a href="#">IIUC Central Library</a></li>
+        <li><a href="#">Library Catalogue</a></li>
+        <li><a href="#">IIUC Repository</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h5>About IIUC</h5>
+      <ul>
+        <li><a href="iiuc history.html">IIUC History</a></li>
+        <li><a href="#">Mission & Vision</a></li>
+        <li><a href="#">Foreign Collaboration</a></li>
+        <li><a href="#">IIUC Ranking</a></li>
+        <li><a href="#">Scholarship Reunion</a></li>
+        <li><a href="#">UGC, Bangladesh</a></li>
+        <li><a href="#">Ministry of Education, Bangladesh</a></li>
+        <li><a href="vacancy.html">Vacancy</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>Copyright © 1995 - 2025 All rights reserved, IIUC</p>
+    <p>Developed and maintained by ITD, IIUC</p>
+    <p>International Islamic University Chittagong | +8809613230505</p>
+  </div>
+</footer>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+
+<script>
+// Show/Hide extra notices
+document.getElementById('view-more').addEventListener('click', function(e) {
+  e.preventDefault();
+  const extra = document.getElementById('extra-notices');
+  if (extra.style.display === "none") {
+    extra.style.display = "block";
+    this.textContent = "Hide notices ←";
+  } else {
+    extra.style.display = "none";
+    this.textContent = "View all notices →";
+  }
+});
+
+// Image slider (changes every 2 seconds)
+let index = 0;
+const slides = document.querySelectorAll(".slider img");
+function changeSlide() {
+  slides.forEach(slide => slide.classList.remove("active"));
+  index = (index + 1) % slides.length;
+  slides[index].classList.add("active");
+}
+setInterval(changeSlide, 2000);
+</script>
+
+
+</body>
+</html>

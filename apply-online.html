@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply Online - IIUC</title>
+<style>
+  body { font-family: 'Segoe UI', sans-serif; background:#f3f4f6; margin:0; padding:0; }
+  header { background:#0c3d20; color:white; display:flex; align-items:center; justify-content:center; padding:15px 10px; gap:15px; }
+  header img { height:60px; width:60px; border-radius:50%; }
+  header h1 { font-size:1.8rem; font-weight:bold; letter-spacing:1px; }
+  .container { max-width:950px; margin:40px auto; background:#fff; padding:40px 50px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+  h2 { text-align:center; color:#0c3d20; margin-bottom:25px; font-size:1.7rem; }
+  .instructions { background:#e9f7ef; border-left:6px solid #0c3d20; padding:20px; margin-bottom:30px; border-radius:8px; color:#0c3d20; line-height:1.7; }
+  .instructions h3 { margin-top:0; margin-bottom:10px; font-size:1.2rem; font-weight:bold; }
+  .instructions ul { margin:0; padding-left:20px; }
+  .instructions li { margin-bottom:8px; }
+  form { display:grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap:20px 30px; }
+  label { font-weight:600; color:#0c3d20; display:block; margin-bottom:8px; }
+  input, select { width:100%; padding:10px; border:1px solid #ccc; border-radius:6px; font-size:1rem; outline:none; transition:0.3s; }
+  input:focus, select:focus { border-color:#0c3d20; box-shadow:0 0 5px rgba(12,61,32,0.3); }
+  .full-width { grid-column:1 / -1; }
+  button { grid-column:1 / -1; background:#0c3d20; color:white; padding:14px; border:none; border-radius:30px; font-size:1.1rem; font-weight:600; cursor:pointer; transition:0.3s; }
+  button:hover { background:#f5d35c; color:#0c3d20; }
+  #photoPreview { width:120px; margin-top:10px; border-radius:8px; }
+  @media(max-width:600px) { form { grid-template-columns:1fr; } header h1 { font-size:1.3rem; } }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="logo.jpeg" alt="IIUC Logo">
+  <h1>International Islamic University Chittagong</h1>
+</header>
+
+<div class="container">
+  <h2>Apply Online for Admission</h2>
+
+  <div class="instructions">
+    <h3>📋 Important Instructions:</h3>
+    <ul>
+      <li>🔹 Minimum GPA required: <b>2.5 in both SSC & HSC</b>.</li>
+      <li>🔹 Application fee: <b>৳500</b>.</li>
+      <li>🔹 Payment can be made through <b>bKash, Nagad, Rocket, or Bank</b>.</li>
+      <li>🔹 Enter your <b>Transaction ID</b> after payment.</li>
+      <li>🔹 All fields marked with (*) are mandatory.</li>
+      <li>🔹 Double-check all information before submitting.</li>
+    </ul>
+  </div>
+
+  <form id="applyForm" action="submit_application.php" method="POST" enctype="multipart/form-data">
+
+    <div>
+      <label>Student Name*</label>
+      <input type="text" name="name" required>
+    </div>
+
+    <div>
+      <label>Email *</label>
+      <input type="email" name="email" required>
+    </div>
+
+    <div>
+      <label>Phone *</label>
+      <input type="text" name="phone" required>
+    </div>
+
+    <div>
+      <label>Department *</label>
+      <select name="department" required>
+        <option value="">Select</option>
+        <option value="BBA">BBA</option>
+        <option value="CSE">CSE</option>
+        <option value="EEE">EEE</option>
+        <option value="Law">Law</option>
+        <option value="English">English</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Date of Birth *</label>
+      <input type="date" name="dob" required>
+    </div>
+
+    <div>
+      <label>Gender *</label>
+      <select name="gender" required>
+        <option value="">Select</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div>
+      <label>SSC GPA *</label>
+      <input type="number" name="ssc" id="ssc" step="0.01" required>
+    </div>
+
+    <div>
+      <label>HSC GPA *</label>
+      <input type="number" name="hsc" id="hsc" step="0.01" required>
+    </div>
+
+    <div class="full-width">
+      <label>Address *</label>
+      <input type="text" name="address" required>
+    </div>
+
+    <div>
+      <label>Payment Method *</label>
+      <select name="payment_method" required>
+        <option value="">Select</option>
+        <option value="bKash">bKash</option>
+        <option value="Nagad">Nagad</option>
+        <option value="Rocket">Rocket</option>
+        <option value="Bank">Bank</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Upload Photo *</label>
+      <input type="file" name="photo" accept="image/*" required>
+      <img id="photoPreview" src="" alt="Photo Preview">
+    </div>
+
+    <div>
+      <label>Transaction ID *</label>
+      <input type="text" name="transaction_id" required>
+    </div>
+
+    <button type="submit">Submit Application</button>
+  </form>
+</div>
+
+<script>
+const photoInput = document.querySelector('input[name="photo"]');
+const preview = document.getElementById('photoPreview');
+
+photoInput.addEventListener('change', function() {
+  const file = this.files[0];
+  if (file) preview.src = URL.createObjectURL(file);
+});
+
+document.getElementById("applyForm").addEventListener("submit", function(event) {
+  const ssc = parseFloat(document.getElementById("ssc").value);
+  const hsc = parseFloat(document.getElementById("hsc").value);
+  if (ssc < 2.5 || hsc < 2.5) {
+    alert("❌ You must have at least GPA 2.5 in both SSC and HSC.");
+    event.preventDefault();
+  }
+});
+</script>
+
+</body>
+</html>

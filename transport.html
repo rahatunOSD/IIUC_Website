@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IIUC Transport Schedule</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f6f8fa;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #0c3d20;
+      padding: 12px 50px;
+      flex-wrap: wrap;
+    }
+    .navbar-left img {
+      height: 45px;
+    }
+    .navbar-center {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .navbar-center a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      background-color: #ffffff20;
+      transition: 0.3s;
+    }
+    .navbar-center a:hover {
+      background-color: #f5d35c;
+      color: #0c3d20;
+    }
+
+    /* Header section */
+    .header {
+      text-align: center;
+      padding: 40px 20px;
+      background-color: #eaf3eb;
+    }
+    .header h1 {
+      color: #0c3d20;
+      margin-bottom: 10px;
+    }
+    .header p {
+      color: #333;
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+    }
+    .header a.app-btn {
+      display: inline-block;
+      margin-top: 10px;
+      background-color: #f5d35c;
+      color: #0c3d20;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .header a.app-btn:hover {
+      background-color: #e0c74f;
+    }
+
+    /* Stats section */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 30px 0;
+      flex-wrap: wrap;
+    }
+    .stat-box {
+      background: #0c3d20;
+      color: white;
+      padding: 20px 30px;
+      border-radius: 10px;
+      text-align: center;
+      min-width: 200px;
+    }
+
+    /* Search + Filter controls */
+    .controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+    #searchInput, #categoryFilter {
+      padding: 10px 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+    #searchInput {
+      width: 280px;
+    }
+
+    /* Schedule cards */
+    .schedule-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      padding: 0 60px 60px;
+    }
+    .schedule-card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    .schedule-card:hover {
+      transform: translateY(-5px);
+      border: 1px solid #0c3d20;
+    }
+    .schedule-card h3 {
+      color: #0c3d20;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .schedule-card p {
+      color: #555;
+      font-size: 0.9rem;
+    }
+    .schedule-card button {
+      margin-top: 12px;
+      background-color: #0c3d20;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .schedule-card button:hover {
+      background-color: #136c38;
+    }
+
+    @media (max-width: 700px) {
+      .schedule-container {
+        padding: 0 20px 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-left">
+      <img src="https://www.iiuc.ac.bd/public/frontend/images/logo.png" alt="IIUC Logo">
+    </div>
+    <div class="navbar-center">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="faculty.html">Faculty</a>
+      <a href="library.html">Library</a>
+      <a href="research.html">Research</a>
+      <a href="transport.html">Transport</a>
+      <!-- Transport App Button -->
+      <a href="https://transport.iiuc.ac.bd/student/home" target="_blank" style="background-color:#f5d35c; color:#0c3d20;">Transport App</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <div class="header">
+    <h1>IIUC Transport Schedules</h1>
+    <p>Stay updated with the latest transport schedules for students, teachers, and staff.</p>
+    <a href="https://transport.iiuc.ac.bd/student/home" target="_blank" class="app-btn">Open Transport App</a>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat-box">
+      <h2>50</h2>
+      <p>Total Schedules</p>
+    </div>
+    <div class="stat-box">
+      <h2>Updated Regularly</h2>
+      <p>Multiple Routes</p>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="🔍 Search by keyword or date...">
+    <select id="categoryFilter">
+      <option value="All">All Categories</option>
+      <option value="Student">Student</option>
+      <option value="Teacher">Teacher</option>
+      <option value="Officers and Staff">Officers and Staff</option>
+      <option value="Friday">Friday</option>
+    </select>
+  </div>
+
+  <!-- Schedule List -->
+  <div class="schedule-container" id="scheduleList">
+    <div class="schedule-card" data-category="Student">
+      <h3>Transport Schedule for Students - Effective from 23rd August</h3>
+      <p>Aug 21, 2025</p>
+      <button>View Details</button>
+    </div>
+    <div class="schedule-card" data-category="Student">
+      <h3>Special transport schedule for orientation program - Male students</h3>
+      <p>Aug 20, 2025</p>
+      <button>View Details</button>
+    </div>
+    <div class="schedule-card" data-category="Student">
+      <h3>Transport Schedule for Students Effective from 4th February 2025</h3>
+      <p>Feb 4, 2025</p>
+      <button>View Details</button>
+    </div>
+    <div class="schedule-card" data-category="Teacher">
+      <h3>Transport Schedule for Teachers Effective from 4th February 2025</h3>
+      <p>Feb 4, 2025</p>
+      <button>View Details</button>
+    </div>
+    <div class="schedule-card" data-category="Officers and Staff">
+      <h3>Transport Schedule for Officers and Staff Effective from 4th February 2025</h3>
+      <p>Feb 4, 2025</p>
+      <button>View Details</button>
+    </div>
+    <div class="schedule-card" data-category="Teacher">
+      <h3>Transport Schedule for Teachers effective from 4th February, 2025</h3>
+      <p>Feb 2, 2025</p>
+      <button>View Details</button>
+    </div>
+    <div class="schedule-card" data-category="Student">
+      <h3>Transport Schedule for Students effective from 4th February, 2025</h3>
+      <p>Feb 2, 2025</p>
+      <button>View Details</button>
+    </div>
+    <div class="schedule-card" data-category="Officers and Staff">
+      <h3>Transport Schedule for Officers and Staff effective from 4th February, 2025</h3>
+      <p>Feb 2, 2025</p>
+      <button>View Details</button>
+    </div>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const scheduleList = document.getElementById('scheduleList');
+    const cards = scheduleList.getElementsByClassName('schedule-card');
+
+    function filterSchedules() {
+      const searchValue = searchInput.value.toLowerCase();
+      const categoryValue = categoryFilter.value;
+
+      for (let card of cards) {
+        const title = card.querySelector('h3').textContent.toLowerCase();
+        const category = card.getAttribute('data-category');
+        const matchSearch = title.includes(searchValue);
+        const matchCategory = (categoryValue === 'All' || category === categoryValue);
+
+        if (matchSearch && matchCategory) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      }
+    }
+
+    searchInput.addEventListener('input', filterSchedules);
+    categoryFilter.addEventListener('change', filterSchedules);
+  </script>
+</body>
+</html>
